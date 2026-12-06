@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.350 --> 00:00:01.493
+Picture a team call.
+
+2
+00:00:01.692 --> 00:00:03.529
+Halfway through, someone says this.
+
+3
+00:00:03.879 --> 00:00:06.375
+"Kal tak API main bhej dunga."
+
+4
+00:00:06.825 --> 00:00:09.398
+It means: I'll send the API by tomorrow.
+
+5
+00:00:09.848 --> 00:00:11.009
+Then the call ends.
+
+6
+00:00:11.459 --> 00:00:14.658
+A few days later, nobody remembers who promised what.
+
+7
+00:00:15.508 --> 00:00:17.990
+That is the problem I built Meetup to solve.
+
+8
+00:00:18.190 --> 00:00:20.345
+Meetup is an AI meeting workspace.
+
+9
+00:00:20.545 --> 00:00:22.871
+You run the video call inside it,
+
+10
+00:00:22.871 --> 00:00:25.530
+with chat, screen sharing, and a shared whiteboard.
+
+11
+00:00:25.730 --> 00:00:27.827
+While you talk, it writes the transcript.
+
+12
+00:00:28.027 --> 00:00:31.190
+Then it produces a summary, the decisions, and the tasks.
+
+13
+00:00:32.040 --> 00:00:34.067
+Why this project? Three reasons.
+
+14
+00:00:34.467 --> 00:00:37.418
+First, many teams don't speak just one language.
+
+15
+00:00:37.618 --> 00:00:41.539
+They mix Hindi, Marathi and English, often in a single sentence.
+
+16
+00:00:41.989 --> 00:00:44.673
+Second, meetings create decisions and promises, and
+
+17
+00:00:44.673 --> 00:00:47.740
+many of them disappear once the call ends.
+
+18
+00:00:48.191 --> 00:00:52.034
+Third, I wanted a real engineering challenge: live video,
+
+19
+00:00:52.034 --> 00:00:56.303
+speech recognition, AI and system design, built end to end.
+
+20
+00:00:57.153 --> 00:00:58.095
+Who is it for?
+
+21
+00:00:58.295 --> 00:01:00.707
+Teams that switch languages while they talk.
+
+22
+00:01:00.907 --> 00:01:04.658
+Startups and remote teams, with nobody free to take notes.
+
+23
+00:01:04.858 --> 00:01:06.243
+Student project groups.
+
+24
+00:01:06.443 --> 00:01:10.241
+And anyone who missed the meeting, and needs to know what was decided.
+
+25
+00:01:11.091 --> 00:01:12.325
+Here is the tech stack.
+
+26
+00:01:12.525 --> 00:01:17.456
+The front end is Next.js 16 with React 19, styled with Tailwind.
+
+27
+00:01:17.656 --> 00:01:20.512
+The back end is Convex: database, server
+
+28
+00:01:20.512 --> 00:01:23.777
+functions, scheduling, and live updates in one place.
+
+29
+00:01:23.977 --> 00:01:26.560
+Clerk handles sign in and organizations.
+
+30
+00:01:26.760 --> 00:01:29.393
+WebRTC carries audio and video.
+
+31
+00:01:29.593 --> 00:01:33.286
+NVIDIA Parakeet and Groq Whisper turn speech into text.
+
+32
+00:01:33.486 --> 00:01:37.265
+And Llama 3.3, running on Groq, writes the summaries.
+
+33
+00:01:38.115 --> 00:01:40.797
+Now let's follow that one sentence through the system.
+
+34
+00:01:40.997 --> 00:01:46.104
+First, the call. Audio and video travel directly between browsers, peer to peer.
+
+35
+00:01:46.304 --> 00:01:50.792
+Before two browsers connect, they exchange offers and network candidates,
+
+36
+00:01:50.992 --> 00:01:53.385
+and Convex works as that signaling channel.
+
+37
+00:01:53.585 --> 00:01:57.225
+A stun server helps each browser find its public address,
+
+38
+00:01:57.425 --> 00:02:00.345
+and a TURN relay can be configured for strict networks.
+
+39
+00:02:00.545 --> 00:02:03.274
+So the video never has to pass through my back end.
+
+40
+00:02:04.124 --> 00:02:06.869
+Second, speech to text. In the browser,
+
+41
+00:02:06.869 --> 00:02:10.007
+Web Audio captures the microphone and skips silence.
+
+42
+00:02:10.207 --> 00:02:12.909
+Speech is cut into chunks of up to twelve seconds,
+
+43
+00:02:13.109 --> 00:02:15.658
+and down sampled to sixteen kilohertz, so each
+
+44
+00:02:15.658 --> 00:02:18.207
+upload is about a third of the size.
+
+45
+00:02:18.407 --> 00:02:21.298
+A Next.js route sends it to NVIDIA Parakeet.
+
+46
+00:02:21.498 --> 00:02:26.319
+Marathi goes to Groq Whisper, which is also the fallback if Parakeet fails.
+
+47
+00:02:26.519 --> 00:02:28.675
+The text is saved in Convex, and
+
+48
+00:02:28.675 --> 00:02:31.140
+everyone in the meeting sees it appear live.
+
+49
+00:02:31.990 --> 00:02:33.583
+Third, from words to work.
+
+50
+00:02:33.783 --> 00:02:38.235
+The transcript goes to Llama, which must answer in a fixed JSON format:
+
+51
+00:02:38.435 --> 00:02:41.460
+summary, key points, decisions, and action items.
+
+52
+00:02:41.660 --> 00:02:46.013
+Convex saves the result and turns each action item into a task.
+
+53
+00:02:46.213 --> 00:02:48.738
+Duplicates are skipped, and when a name matches
+
+54
+00:02:48.738 --> 00:02:51.578
+a team member, the task is assigned to them.
+
+55
+00:02:52.078 --> 00:02:54.551
+Our sentence is now a task, with an owner.
+
+56
+00:02:55.401 --> 00:02:57.609
+Four design decisions I would highlight.
+
+57
+00:02:57.809 --> 00:03:01.845
+One. The database is reactive, so screens update without polling.
+
+58
+00:03:02.045 --> 00:03:05.832
+Two. Data is scoped to an organization, and access is
+
+59
+00:03:05.832 --> 00:03:09.998
+checked on the server, with meeting roles like host and participant.
+
+60
+00:03:10.198 --> 00:03:13.068
+Three. Speech recognition has a fallback, so
+
+61
+00:03:13.068 --> 00:03:16.349
+one failing provider does not stop the transcript.
+
+62
+00:03:16.549 --> 00:03:20.191
+Four. An optional connector API, with OAuth and signed
+
+63
+00:03:20.191 --> 00:03:24.237
+webhooks, lets other products react when a summary is ready.
+
+64
+00:03:24.787 --> 00:03:28.510
+The honest trade-off: peer to peer video suits small teams.
+
+65
+00:03:28.710 --> 00:03:33.091
+For large meetings, my next step would be a media server, an SFU.
+
+66
+00:03:33.940 --> 00:03:35.515
+So what changes for people?
+
+67
+00:03:35.715 --> 00:03:39.100
+Nobody has to choose between listening and taking notes.
+
+68
+00:03:39.300 --> 00:03:41.663
+People can speak the way they naturally speak.
+
+69
+00:03:41.863 --> 00:03:44.721
+Someone who missed the call can catch up from the summary.
+
+70
+00:03:44.921 --> 00:03:48.926
+And a promise made out loud becomes a visible task, with a status.
+
+71
+00:03:49.526 --> 00:03:52.497
+That is Meetup: meetings that write their own minutes.
+
+72
+00:03:52.997 --> 00:03:53.748
+Thank you.

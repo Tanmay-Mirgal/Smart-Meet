@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/home/navbar";
 import { Hero } from "@/components/home/hero";
+import { Walkthrough } from "@/components/home/walkthrough";
 import { Features } from "@/components/home/features";
 import { HowItWorks } from "@/components/home/how-it-works";
 import { Languages } from "@/components/home/languages";
@@ -35,6 +36,7 @@ export default function HomePage() {
       <Navbar />
       <main id="main" className="flex-1">
         <Hero />
+        <Walkthrough />
         <Features />
         <HowItWorks />
         <Languages />

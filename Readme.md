@@ -10,6 +10,12 @@
 
 **Meetup** is a real-time, collaborative video meeting platform featuring live transcription (Hindi, Marathi and English), AI-generated meeting summaries, action item extraction and automated task tracking. Built with React 19, Next.js 16, Convex, Clerk, WebRTC, NVIDIA Riva speech recognition and Groq inference.
 
+## 🎥 Project walkthrough (3:55)
+
+[![Watch the Meetup walkthrough](public/media/meetup-walkthrough-poster.jpg)](public/media/meetup-walkthrough.mp4)
+
+▶️ **[Watch the video](public/media/meetup-walkthrough.mp4)**: what Meetup is, why I built it, who it helps, the tech stack, the system design and the impact. It follows one spoken sentence, *"Kal tak API main bhej dunga"*, as it becomes a tracked task.
+
 ---
 
 ## ✨ Features
