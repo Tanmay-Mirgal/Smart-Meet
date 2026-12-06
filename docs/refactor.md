@@ -13,7 +13,7 @@ You are working on a **real-time AI-powered meeting platform** built with:
 * Convex (database + realtime backend)
 * Clerk (authentication + organizations)
 * WebRTC (peer-to-peer media)
-* Groq APIs (Whisper transcription + LLM summarization)
+* NVIDIA Riva ASR (transcription) and Groq (LLM summarization)
 
 The system already supports:
 

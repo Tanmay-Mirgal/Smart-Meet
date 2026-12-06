@@ -23,7 +23,7 @@
 - **🔒 Organization-Scoped Multi-Tenancy**: Built-in tenant isolation and organization switching powered by Clerk.
 - **📹 Real-Time WebRTC Video Rooms**: Peer-to-peer audio, video, and screen sharing using Google's STUN signaling protocol managed dynamically through Convex tables.
 - **💬 Reactive Chat & Room Presence**: Real-time message exchanges and live status tracking (mic, camera, screensharing, heartbeat) for all room participants.
-- **✍️ Multilingual Live Transcription**: Real-time microphone audio is transcribed by NVIDIA Parakeet (Riva ASR) with Groq Whisper (`whisper-large-v3`) as the fallback. Supports `Auto`, `English`, `Hindi`, `Marathi` and mixed Hindi/English/Marathi modes. See [Transcription providers](#-transcription-providers).
+- **✍️ Multilingual Live Transcription**: Real-time microphone audio is transcribed by NVIDIA Parakeet (Riva ASR). Supports `Auto`, `English`, `Hindi`, `Marathi` and mixed Hindi/English/Marathi modes. See [Transcription providers](#-transcription-providers).
 - **🤖 Intelligent Meeting Summaries**: Automated AI summarization via Groq Llama 3.3 (`llama-3.3-70b-versatile`) that outputs detailed summaries, key points, and core decisions.
 - **✅ Automagic Action Items & Tasks**: Action items generated from meetings are automatically extracted and converted into interactive, trackable organization tasks.
 - **🎨 Meetup Design System**: A violet-on-ink dark theme with Manrope headings and Inter body text, built on Tailwind CSS v4, Radix UI and shadcn/ui. Brand tokens live in `app/globals.css`; the logo is in `components/brand/logo.tsx`.
@@ -50,7 +50,7 @@ flowchart TD
 
     B --> I
     D --> J["Groq Chat Completions (Llama 3.3)"]
-    E --> K["NVIDIA Riva ASR (gRPC) → Groq Whisper fallback"]
+    E --> K["NVIDIA Riva ASR (gRPC)"]
     F --> L["P2P Media Streams (STUN)"]
 ```
 
@@ -111,10 +111,9 @@ CLERK_SECRET_KEY=
 CLERK_WEBHOOK_SECRET=
 NEXT_PUBLIC_CONVEX_URL=
 
-# Transcription (either or both)
+# Transcription (NVIDIA)
 NVIDIA_API_KEY=            # https://build.nvidia.com
-GROQ_API_KEY=              # Whisper fallback + AI summaries
-TRANSCRIPTION_PROVIDER=auto
+GROQ_API_KEY=              # AI summaries
 
 # Production only — canonical URL for SEO, sitemap and invite links
 NEXT_PUBLIC_APP_URL=https://meetup.tanmaymirgal.dev
@@ -140,16 +139,10 @@ Open [http://localhost:3000](http://localhost:3000) in your browser to view the 
 
 ## 🎙️ Transcription providers
 
-`/api/transcribe` routes every audio chunk through `lib/transcription`:
-
-| `TRANSCRIPTION_PROVIDER` | Behaviour |
-| --- | --- |
-| `auto` (default) | NVIDIA Parakeet for English / Hindi / Hindi+English, Groq Whisper for Marathi modes. Falls back to whichever provider is configured. |
-| `nvidia` | NVIDIA first for every mode (Marathi uses language `multi`), Groq as the fallback. |
-| `groq` | Groq Whisper only. |
+`/api/transcribe` sends every audio chunk to NVIDIA Riva ASR (Parakeet) through `lib/transcription`. Groq is used only for summaries.
 
 - NVIDIA is called over gRPC (`grpc.nvcf.nvidia.com:443`) with `NVIDIA_API_KEY`; the channel is reused between chunks. A self-hosted Speech NIM works via `NVIDIA_ASR_HTTP_URL` or `NVIDIA_ASR_SERVER`.
-- Parakeet multilingual supports Hindi and English but not Marathi, which is why Marathi modes prefer Whisper in `auto`.
+- Hindi, English and Hindi+English use their own language codes; Marathi and the mixed Hindi/Marathi/English modes use `multi`, so Marathi accuracy depends on the Parakeet multilingual model.
 - The browser downsamples audio to 16 kHz before upload, which cuts each request to about a third of its size.
 
 ---

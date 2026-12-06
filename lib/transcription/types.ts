@@ -1,6 +1,6 @@
 import type { TranscriptionMode } from "@/lib/transcription/modes";
 
-export type TranscriptionProviderId = "nvidia" | "groq";
+export type TranscriptionProviderId = "nvidia";
 
 export interface TranscriptionInput {
   /** Audio chunk from the browser: 16-bit PCM WAV. */

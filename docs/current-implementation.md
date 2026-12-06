@@ -61,7 +61,7 @@ This is still a prototype / early product implementation, not a hardened product
 
 ### AI
 
-- `POST /api/transcribe` sends audio to Groq Whisper (`whisper-large-v3`)
+- `POST /api/transcribe` sends audio to NVIDIA Riva ASR (Parakeet)
 - `POST /api/summarize` sends transcript text to Groq chat completions (`llama-3.3-70b-versatile`)
 - summaries are saved back into Convex and can create tasks automatically
 
@@ -246,7 +246,7 @@ Current flow:
 3. voiced chunks are encoded as WAV
 4. chunks are sent to `/api/transcribe`
 5. the API supports `auto`, `hinglish`, `hindi`, and `english` modes
-6. Groq Whisper returns text
+6. NVIDIA Riva ASR (Parakeet) returns text
 7. the route applies a cleanup pass and prompt-leak filtering
 8. final lines are queued and batch-written into Convex with `transcripts.addBatch`
 9. transcript views read from `transcripts.list`
@@ -805,7 +805,7 @@ The app currently loads:
 - live meeting room
 - WebRTC participant mesh with Convex signaling
 - realtime chat
-- microphone transcription via Groq Whisper
+- microphone transcription via NVIDIA Parakeet
 - AI summaries with key points, decisions, and action items
 - automatic task creation from summary action items
 - meeting details page

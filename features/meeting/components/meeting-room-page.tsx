@@ -262,14 +262,14 @@ export function MeetingRoomPage({ meetingId }: { meetingId: Id<"meetings"> }) {
   }, [buildMeetingArtifacts]);
 
   const { isListening: isTranscribing, error: transcriptionError } = useTranscription({
-    // Pause transcription when mic is muted — no point sending silent audio to Whisper
+    // Pause transcription when mic is muted — no point sending silent audio to the speech model
     enabled: Boolean(participantId && meeting?.status !== "ended" && !permissionDenied && !isAudioMuted),
     stream: localStream,
     mode: transcriptionMode,
     userId: participantId ?? "local",
     userName: "You",
     onTranscript: (line) => {
-      // Whisper returns only final text — no interim lines
+      // The speech model returns only final text — no interim lines
       setInterimTranscript(null);
       setQueuedTranscriptLines((cur) => [...cur, { ...line, id: `queued-${line.timestamp}` }]);
       transcriptQueueRef.current.push({ text: line.text, timestamp: line.timestamp });
